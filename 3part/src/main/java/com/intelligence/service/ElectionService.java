@@ -28,18 +28,15 @@ public class ElectionService {
             voteCount.put(mostIntelligentForVoter, voteCount.getOrDefault(mostIntelligentForVoter, 0) + 1);
         }
 
-        // Находим максимальное количество голосов
         int maxVotes = voteCount.values().stream()
             .max(Integer::compareTo)
             .orElseThrow(() -> new IllegalArgumentException("Не удалось определить победителя"));
 
-        // Собираем список существ с максимальным количеством голосов
         List<Creature> winners = voteCount.entrySet().stream()
             .filter(entry -> entry.getValue() == maxVotes)
             .map(Map.Entry::getKey)
             .collect(Collectors.toList());
 
-        // Если несколько победителей с одинаковым количеством голосов - выбираем случайного
         if (winners.size() == 1) {
             return winners.get(0);
         } else {
@@ -52,9 +49,6 @@ public class ElectionService {
         return !world.getAliveCreatures().isEmpty();
     }
 
-    /**
-     * Определяет самого умного существа из списка, используя компаратор избирателя
-     */
     private Creature selectMostIntelligentForVoter(Creature voter, List<Creature> candidates) {
         if (voter instanceof Human) {
             return candidates.stream()

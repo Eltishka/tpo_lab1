@@ -5,12 +5,12 @@ import com.intelligence.domain.Dolphin;
 import com.intelligence.domain.Human;
 import com.intelligence.domain.World;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("GovernanceService Tests")
+
 class GovernanceServiceTest {
     private GovernanceService governanceService;
     private World world;
@@ -29,68 +29,75 @@ class GovernanceServiceTest {
         dolphin2 = new Dolphin("dolphin-2");
     }
 
-    @DisplayName("Given: empty world, When: conductElectionRound called, Then: should throw IllegalArgumentException")
+    
     @Test
     void testConductElectionRoundWithEmptyWorld() {
+        // given
+        // when
+        // given
         assertThrows(IllegalArgumentException.class, () -> governanceService.conductElectionRound(world));
     }
 
-    @DisplayName("Given: world with creatures, When: conductElectionRound called, Then: should return most intelligent creature")
+    
     @Test
     void testConductElectionRoundReturnsMostIntelligent() {
+        // given
         human1.addAction(com.intelligence.domain.Action.TECHNOLOGICAL, 10);
         human2.addAction(com.intelligence.domain.Action.TECHNOLOGICAL, 5);
         world.addCreature(human1);
         world.addCreature(human2);
-        
+        // when
         Creature winner = governanceService.conductElectionRound(world);
+        // then
         assertEquals(human1, winner);
     }
 
-    @DisplayName("Given: world with multiple humans and human wins, When: conductElectionRound called, Then: should execute consequences (winner dies)")
     @Test
     void testConductElectionRoundExecutesConsequences() {
+        // given
         human1.addAction(com.intelligence.domain.Action.TECHNOLOGICAL, 10);
         world.addCreature(human1);
         world.addCreature(human2);
-        
+        // when
         Creature winner = governanceService.conductElectionRound(world);
-        
+        // then
         assertTrue(winner == human1 || winner == human2);
         assertFalse(human1.isAlive());
     }
 
-    @DisplayName("Given: world with humans and dolphins, When: conductElectionRound called with dolphin winning, Then: should execute consequences (dolphins die)")
     @Test
     void testConductElectionRoundWithDolphinWinner() {
+        // given
         human1.addAction(com.intelligence.domain.Action.PLEASANT, 5);
         dolphin1.addAction(com.intelligence.domain.Action.PLEASANT, 10);
         world.addCreature(human1);
         world.addCreature(dolphin1);
         world.addCreature(dolphin2);
-        
+        // when
         Creature winner = governanceService.conductElectionRound(world);
-        
+        // then
         assertEquals(dolphin1, winner);
         assertFalse(dolphin2.isAlive());
     }
 
-    @DisplayName("Given: world with creatures, When: canConductNextRound called, Then: should return true if creatures alive")
     @Test
     void testCanConductNextRoundWithAliveCreatures() {
+        // given
+        // when
         world.addCreature(human1);
         world.addCreature(dolphin1);
-        
+        // then
         assertTrue(governanceService.canConductNextRound(world));
     }
 
-    @DisplayName("Given: empty world, When: canConductNextRound called, Then: should return false")
     @Test
     void testCanConductNextRoundWithEmptyWorld() {
+        // given
+        // when
+        // then
         assertFalse(governanceService.canConductNextRound(world));
     }
 
-    @DisplayName("Given: world with one creature, When: conductElectionRound called multiple times, Then: should handle properly")
     @Test
     void testConductElectionRoundWithSingleCreature() {
         world.addCreature(human1);
@@ -100,7 +107,6 @@ class GovernanceServiceTest {
         assertTrue(human1.isAlive());
     }
 
-    @DisplayName("Given: world after human wins and dies, When: canConductNextRound called, Then: should reflect new state")
     @Test
     void testCanConductNextRoundAfterRound() {
         human1.addAction(com.intelligence.domain.Action.TECHNOLOGICAL, 10);
@@ -114,7 +120,6 @@ class GovernanceServiceTest {
         assertTrue(governanceService.canConductNextRound(world));
     }
 
-    @DisplayName("Given: world with mixed intelligence creatures, When: conductElectionRound called, Then: should select and process winner correctly")
     @Test
     void testConductElectionRoundWithMixedIntelligence() {
         human1.addAction(com.intelligence.domain.Action.TECHNOLOGICAL, 5);

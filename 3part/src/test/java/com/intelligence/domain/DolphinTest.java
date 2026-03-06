@@ -1,12 +1,10 @@
 package com.intelligence.domain;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Dolphin Tests")
 class DolphinTest {
     private Dolphin dolphin;
 
@@ -15,51 +13,65 @@ class DolphinTest {
         dolphin = new Dolphin("dolphin-1");
     }
 
-    @DisplayName("Given: new dolphin, When: calculateIntelligence called, Then: should return 0")
     @Test
     void testNewDolphinIntelligence() {
+        // given
+        // when
+        // then
         assertEquals(0, dolphin.calculateIntelligence());
     }
 
-    @DisplayName("Given: dolphin with pleasant actions, When: calculateIntelligence called, Then: should return positive value")
     @Test
     void testDolphinIntelligenceWithPleasant() {
+        // given
         dolphin.addAction(Action.PLEASANT, 8);
+        // when
+        // then
         assertEquals(8, dolphin.calculateIntelligence());
     }
 
-    @DisplayName("Given: dolphin with technological actions, When: calculateIntelligence called, Then: should return negative value")
     @Test
     void testDolphinIntelligenceWithTechnological() {
+        // given
         dolphin.addAction(Action.TECHNOLOGICAL, 6);
+        // when
+        // then
         assertEquals(-6, dolphin.calculateIntelligence());
     }
 
-    @DisplayName("Given: dolphin with both types of actions, When: calculateIntelligence called, Then: should return correct difference")
     @Test
     void testDolphinIntelligenceWithBothActions() {
+        // given
         dolphin.addAction(Action.PLEASANT, 12);
         dolphin.addAction(Action.TECHNOLOGICAL, 4);
+        // when
+        // then
         assertEquals(8, dolphin.calculateIntelligence());
     }
 
-    @DisplayName("Given: dolphin with equal actions, When: calculateIntelligence called, Then: should return 0")
     @Test
     void testDolphinIntelligenceWithEqualActions() {
+        // given
         dolphin.addAction(Action.PLEASANT, 5);
         dolphin.addAction(Action.TECHNOLOGICAL, 5);
+        // when
+        // then
         assertEquals(0, dolphin.calculateIntelligence());
     }
 
-    @DisplayName("Given: dolphin created, When: id checked, Then: should return correct id")
     @Test
     void testDolphinId() {
+        // given
+        // when
+        // then
         assertEquals("dolphin-1", dolphin.getId());
     }
 
-    @DisplayName("Given: dolphin created, When: isAlive checked, Then: should be true")
     @Test
     void testDolphinIsAliveByDefault() {
+        // given
+        // when
+        // then
         assertTrue(dolphin.isAlive());
     }
 }
