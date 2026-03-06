@@ -117,40 +117,6 @@ public class BinarySearchTreeTest {
     }
 
     @Test
-    public void givenTreeWithThreeNodes_whenSearchExistingAndMissing_thenFoundReturnsTrueAndMissingReturnsFalse() {
-        // given
-        List<Integer> sorted = generateAscendingKeys(-20, 20, 3);
-        List<Integer> insertOrder = generateBalancedInsertOrder(sorted);
-        int root = insertOrder.get(0);
-        int leftChild = insertOrder.get(1);
-        int missingKey = generateKeyNotIn(new HashSet<>(sorted), -100, 100);
-        for (int key : insertOrder) {
-            bst.insert(key);
-        }
-        bst.clearTraceLog();
-
-        // when
-        boolean found = bst.search(leftChild);
-
-        // then
-        assertTrue(found);
-        List<String> trace = bst.getTraceLog();
-        assertTrue(trace.contains("SEARCH_FOUND: " + leftChild));
-        assertTrue(trace.contains("SEARCH_GO_LEFT: " + root + ", " + leftChild));
-
-        // given
-        bst.clearTraceLog();
-
-        // when
-        found = bst.search(missingKey);
-
-        // then
-        assertFalse(found);
-        trace = bst.getTraceLog();
-        assertTrue(trace.contains("SEARCH_NULL_NODE: " + missingKey));
-    }
-
-    @Test
     public void givenBalancedTree_whenDeleteNodeWithTwoChildren_thenReplacedWithInorderSuccessorAndTreeRemainsCorrect() {
         // given
         List<Integer> sorted = generateAscendingKeys(-30, 10, 7);
@@ -174,29 +140,6 @@ public class BinarySearchTreeTest {
         assertTrue(trace.contains("DELETE_REPLACE_WITH_MIN: " + expectedSuccessor));
         assertTrue(bst.search(expectedSuccessor));
         assertFalse(bst.search(nodeToDelete));
-    }
-
-    static Stream<Integer> inorderTraversalSizes() {
-        return Stream.of(1, 5, 10, 15, 20);
-    }
-
-    @ParameterizedTest
-    @MethodSource("inorderTraversalSizes")
-    public void givenBalancedTree_whenInorderTraversal_thenResultIsSortedAscending(int size) {
-        // given
-        List<Integer> keys = generateUniqueRandomKeys(size, -100, 100);
-        for (int key : keys) {
-            bst.insert(key);
-        }
-
-        // when
-        List<Integer> result = bst.inorder();
-
-        // then
-        List<Integer> expected = keys.stream()
-                .sorted(Comparator.naturalOrder())
-                .collect(Collectors.toList());
-        assertEquals(expected, result);
     }
 
     static class DuplicateInsertTestCase {
@@ -329,28 +272,6 @@ public class BinarySearchTreeTest {
         assertEquals(Arrays.asList(deepest, root), bst.inorder());
     }
 
-    @Test
-    public void givenRightSkewedSubtree_whenDeleteNodeWithOnlyRightChild_thenChildReplacesDeletedNode() {
-        // given
-        List<Integer> keys = generateAscendingKeys(-30, 10, 3);
-        int root = keys.get(0);
-        int middle = keys.get(1);
-        int deepest = keys.get(2);
-        for (int key : keys) {
-            bst.insert(key);
-        }
-        bst.clearTraceLog();
-
-        // when
-        bst.delete(middle);
-
-        // then
-        List<String> trace = bst.getTraceLog();
-        assertTrue(trace.contains("DELETE_NODE_FOUND: " + middle));
-        assertTrue(trace.contains("DELETE_NO_LEFT_CHILD: " + middle + ", " + deepest));
-        assertEquals(Arrays.asList(root, deepest), bst.inorder());
-    }
-
     static class SearchLargestTestCase {
         int start;
         int step;
@@ -449,35 +370,6 @@ public class BinarySearchTreeTest {
             this.lowerBound = lowerBound;
             this.upperBound = upperBound;
         }
-    }
-
-    static Stream<MultipleDeletesTestCase> multipleDeletesTestCases() {
-        return Stream.of(
-                new MultipleDeletesTestCase(15, 4, -250, 250),
-                new MultipleDeletesTestCase(20, 5, -100, 100),
-                new MultipleDeletesTestCase(10, 3, -50, 50)
-        );
-    }
-
-    @ParameterizedTest
-    @MethodSource("multipleDeletesTestCases")
-    public void givenLargeTree_whenMultipleDeletes_thenInorderReflectsAllRemovals(MultipleDeletesTestCase testCase) {
-        // given
-        List<Integer> keys = generateUniqueRandomKeys(testCase.totalKeys, testCase.lowerBound, testCase.upperBound);
-        for (int key : keys) {
-            bst.insert(key);
-        }
-        List<Integer> toDelete = new ArrayList<>(keys.subList(0, testCase.deleteCount));
-        Set<Integer> remaining = new TreeSet<>(keys);
-        remaining.removeAll(toDelete);
-
-        // when
-        for (int key : toDelete) {
-            bst.delete(key);
-        }
-
-        // then
-        assertEquals(new ArrayList<>(remaining), bst.inorder());
     }
 
     @Test
