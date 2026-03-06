@@ -2,13 +2,14 @@ package com.intelligence.domain;
 
 import java.util.Comparator;
 
-public class IntelligenceComparator implements Comparator<Creature> {
+/**
+ * Интерфейс для сравнения интеллекта существ по разным системам ценностей
+ */
+public interface IntelligenceComparator extends Comparator<Creature> {
 
+    /**
+     * Сравнивает двух существ по интеллекту в соответствии с системой ценностей
+     */
     @Override
-    public int compare(Creature creature1, Creature creature2) {
-        return Integer.compare(
-            creature1.calculateIntelligence(),
-            creature2.calculateIntelligence()
-        );
-    }
+    int compare(Creature creature1, Creature creature2);
 }
